@@ -19,6 +19,29 @@ not accidents.
 | `scripts/build.js` | Builds the release archive, zip writer included. One file list, used by both workflows. |
 | `scripts/install.sh` | Installs the console as a systemd service or a Docker container, sealing a config on the way if asked, and asking which cards to leave out. |
 
+## Data sensitivity: Level 2
+
+This project handles records tied to a person or a device owner. Even where
+they do not look sensitive, they may become sensitive when combined with
+other data, so treat all of it as sensitive.
+
+- Screenshots, sample output, logs, captures and fixtures taken from the
+  author's own running of the software are personal data. Scrutinise every
+  one before it is published anywhere: the repository, an issue, a pull
+  request, a release, documentation, or a paste into another service.
+- Prefer synthetic data in examples, tests and documentation. Use the address
+  ranges and names reserved for documentation, not real ones.
+- Screenshots added to the repository, debugging data the application
+  collects, production user data and production infrastructure all need
+  extra care on this project.
+- Real data is shared only after a case by case check of exactly what will
+  be shared, or through an established anonymisation process for that data
+  source. Do not decide this alone: ask the author.
+- Before adding code, assets or data that somebody else wrote, check that its
+  licence allows the use and is compatible with this project's own licence.
+  Keep the notices the licence requires, record the source and version, and
+  add nothing whose licence or origin is unknown.
+
 ## Rules that the tooling enforces
 
 `node tests/lint.js` runs on every pull request and fails on any of these, so they are
